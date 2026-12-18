@@ -26,6 +26,8 @@ function bus(destination, level) {
   return node;
 }
 
+export const running = () => ac?.state === "running";
+
 export function unlock() {
   const Engine = window.AudioContext || window.webkitAudioContext;
   if (!Engine) return;
@@ -35,11 +37,13 @@ export function unlock() {
     } catch {
       return;
     }
+    ac.onstatechange = () => window.dispatchEvent(new Event("nova-audio"));
     const limiter = ac.createDynamicsCompressor();
     limiter.threshold.value = -10;
     limiter.knee.value = 6;
     limiter.connect(ac.destination);
-    master = bus(limiter, levels[0]);
+    // Give the synth headroom for quiet notes, with the limiter after the mix.
+    master = bus(bus(limiter, 2), levels[0]);
     music = bus(master, levels[1]);
     score = bus(music, musicLevel());
     fx = bus(master, levels[2]);
