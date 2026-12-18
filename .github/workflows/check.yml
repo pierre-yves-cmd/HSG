@@ -1,0 +1,20 @@
+name: Nova Skip QA
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/sim.js
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python -m http.server 8111 &
+          python tests/browser.py
+        env:
+          CHROME: ""
+          URL: ${{ github.event_name == 'workflow_dispatch' && 'https://pierre-yves-cmd.github.io/HSG/' || 'http://localhost:8111/' }}

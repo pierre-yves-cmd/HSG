@@ -105,7 +105,7 @@ function show(m) {
       mute() +
       btn("settings", icon("settings")) +
       '</nav><h1>NOVA <i>SKIP</i></h1><div class="menu">' +
-      btn("play", "▶︎  " + t("play"), "primary") +
+      btn("play", "&#9654;&#65038;  " + t("play"), "primary") +
       btn("day", icon("day") + "   " + t("day")) +
       "</div><footer>" +
       btn("stats", icon("stats") + " " + t("stats")) +
@@ -409,7 +409,7 @@ function loop() {
     const msg =
       g.time > g.l.limit / 2
         ? t("last")
-        : g.n && g.time < 1.1
+        : g.n && g.f === null && g.time < 1.1
           ? (g.record ? t("new") + " · " : "") +
             (g.combo ? t("perfect") + " " : "") +
             "+" +
