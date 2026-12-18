@@ -15,6 +15,7 @@ jobs:
       - run: |
           python -m http.server 8111 &
           python tests/browser.py
+          python tests/audio.py
         env:
           CHROME: ""
           URL: ${{ github.event_name == 'workflow_dispatch' && 'https://pierre-yves-cmd.github.io/HSG/' || 'http://localhost:8111/' }}

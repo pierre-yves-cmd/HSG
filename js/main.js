@@ -1,7 +1,7 @@
 import { draw } from "./render.js";
 import { level, shot, flight } from "./core.js";
 import { words } from "./lang.js";
-import { sound, scene, unlock, volume } from "./audio.js";
+import { sound, scene, running, unlock, volume } from "./audio.js";
 const canvas = document.querySelector("canvas"),
   c = canvas.getContext("2d"),
   ui = document.querySelector("main");
@@ -80,7 +80,12 @@ const btn = (k, v = t(k), cls = "") =>
   '">' +
   v +
   "</button>";
-const mute = () => btn("sound", icon(s.mute ? "mute" : "sound"));
+const silent = () => s.mute || !running() || !s.master || !(s.music || s.fx);
+const mute = () => btn("sound", icon(silent() ? "mute" : "sound"));
+window.addEventListener("nova-audio", () => {
+  const button = document.getElementById("sound");
+  if (button) button.innerHTML = icon(silent() ? "mute" : "sound");
+});
 const badges = () =>
   [s.max >= 1, s.combo >= 3, s.max >= 16].map((x, i) =>
     x ? ["first", "chain", "far"][i] : null,
@@ -276,6 +281,7 @@ function finish(why) {
   sound("fail");
 }
 function launch() {
+  unlock();
   if (mode !== "play" || g.f !== null) return;
   advance(performance.now());
   if (mode !== "play") return;
@@ -311,13 +317,28 @@ function advance(now) {
   }
 }
 function act(k) {
+  // Read the state before the gesture unlocks the browser's audio context.
+  if (k === "sound") {
+    s.mute = !silent();
+    if (!s.mute) {
+      if (!s.master) s.master = 0.65;
+      if (!s.music && !s.fx) {
+        s.music = 0.45;
+        s.fx = 0.8;
+      }
+      unlock();
+    }
+    save();
+    if (!s.mute) sound("start");
+    show(mode);
+    return;
+  }
   unlock();
   sound("click");
   if (k === "play" || k === "day") start(k === "play" ? "classic" : "day");
   else if (k === "again") start(g.kind);
-  else if (k === "language" || k === "sound") {
-    let key = k === "language" ? "en" : "mute";
-    s[key] = !s[key];
+  else if (k === "language") {
+    s.en = !s.en;
     save();
     show(mode);
   } else if (k === "resume") {
