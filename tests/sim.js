@@ -1,6 +1,14 @@
 // Exécuter avec node tests/sim.js, sans dépendance.
 import assert from "node:assert/strict";
-import { level, shot, ratio, tau, flight } from "../js/core.js";
+import {
+  aimTime,
+  pathPoint,
+  level,
+  shot,
+  ratio,
+  tau,
+  flight,
+} from "../js/core.js";
 
 const samples = 5000;
 const cap = 256;
@@ -29,7 +37,15 @@ for (let seed = 0; seed < 100; seed++) {
     const l = level(seed, n);
     assert.deepEqual(l, level(seed, n));
     const half = Math.asin(l.r) / l.speed;
-    const t = l.offset / l.speed;
+    const t = aimTime(l);
+    assert(t * l.speed >= 1.8 - 1e-10);
+    if (n < 3 || l.rest) assert.equal(l.gravity, 0);
+    if (l.gravity) {
+      const end = pathPoint(l, 1);
+      assert(Math.abs(Math.atan2(end.y, end.x) - l.gravity) < 1e-10);
+      assert.equal(shot(l, l.offset / l.speed, 0), null);
+      assert(Math.sign(pathPoint(l, 0.55).y) === Math.sign(l.gravity));
+    }
     minimumLead = Math.min(minimumLead, t - half);
     minimumWidth = Math.min(minimumWidth, 2 * half);
     minimumHeart = Math.min(
@@ -81,7 +97,7 @@ function play(seed, profile, sigma, turn = 0, fixedMap = false) {
         0,
         Math.min(
           l.limit,
-          (l.offset + turn * tau) / l.speed + (z * sigma) / 1000,
+          aimTime(l) + (turn * tau) / l.speed + (z * sigma) / 1000,
         ),
       );
     }

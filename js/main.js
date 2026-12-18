@@ -127,6 +127,12 @@ function show(m) {
           g.n +
           "   •   Combo " +
           g.combo +
+          (g.l.gravity
+            ? "<br><small>" +
+              t("gravity") +
+              (g.l.gravity > 0 ? " ↻" : " ↺") +
+              "</small>"
+            : "") +
           (g.l.rest ? "   ★ ×2" : "")
         : t("aim") + "<br><small>" + t("hint") + "</small>") +
       "</div>";
@@ -155,7 +161,7 @@ function show(m) {
         "></label>" +
         (document.fullscreenEnabled ? btn("full") : "");
     if (m === "help")
-      body = ["rules", "points", "daily"]
+      body = ["rules", "curve", "points", "daily"]
         .map((k) => "<p>" + t(k) + "</p>")
         .join("");
     if (m === "stats")

@@ -1,4 +1,9 @@
 export const words = {
+  gravity: ["Gravité", "Gravity"],
+  curve: [
+    "Dès le 4ᵉ saut, les anneaux fléchés signalent une gravité variable. Suis la courbe pointillée pour viser le cœur.",
+    "From jump 4, rings with arrows signal variable gravity. Follow the dotted curve to aim for the core.",
+  ],
   play: ["JOUER", "PLAY"],
   day: ["Défi du jour", "Daily challenge"],
   stats: ["Palmarès", "Records"],

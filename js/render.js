@@ -1,5 +1,5 @@
 import { sky, orb, ship } from "./art.js";
-import { tau, ratio, flight, shot } from "./core.js";
+import { pathPoint, orbit, tau, ratio, flight, shot } from "./core.js";
 
 function stroke(c, color, width) {
   c.strokeStyle = color;
@@ -78,12 +78,29 @@ function play(c, w, h, t, reduce, g) {
   const phase = time * l.speed,
     start = axis - l.dir * l.offset,
     angle = start + l.dir * phase;
-  const r = d * 0.306,
+  const r = d * orbit,
     size = d * 0.145;
   const aligned = shot(l, time, 0);
   const accent = aligned?.combo ? "#ffe87d" : aligned ? "#7bfff3" : "#e6e2ff";
   const launch = f != null;
   c.lineCap = "round";
+  if (l.gravity) {
+    // Spiral markers show the direction even with reduced motion.
+    c.save();
+    c.translate(tx, ty);
+    c.scale(1, Math.sign(l.gravity));
+    for (let i = 0; i < 3; i++) {
+      c.rotate(tau / 3);
+      const radius = d * (l.r + 0.04);
+      ring(c, 0, 0, radius, "#efabff", 2, -1.45, 0);
+      c.beginPath();
+      c.moveTo(radius - d * 0.014, -d * 0.012);
+      c.lineTo(radius, d * 0.006);
+      c.lineTo(radius + d * 0.014, -d * 0.012);
+      stroke(c, "#fff1ff", 2);
+    }
+    c.restore();
+  }
   if (l.rest) {
     c.setLineDash([2, 8]);
     ring(c, tx, ty, d * (l.r + 0.034), "#ffdf86", 2);
@@ -119,31 +136,40 @@ function play(c, w, h, t, reduce, g) {
     c.globalAlpha = 1;
   }
   c.rotate(angle);
-  const projection = d * Math.cos(angle - axis);
+  const projection = Math.cos(angle + l.gravity - axis);
   const progress = launch ? Math.min(1, f / flight) : 0;
-  const distance = launch && !g.hit ? d * 2.6 : projection;
-  const pos = r + (distance - r) * progress;
+  const distance = aligned ? projection : launch ? 2.6 : 1.14;
+  const pos = orbit + (distance - orbit) * progress;
+  const end = pathPoint(l, launch ? pos : distance);
+  const steps = l.gravity ? 52 : 1;
+  c.beginPath();
+  for (let i = 0; i <= steps; i++) {
+    const point = pathPoint(
+      l,
+      orbit + (((launch ? pos : distance) - orbit) * i) / steps,
+    );
+    c.lineTo(d * point.x, d * point.y);
+  }
   if (!launch) {
-    c.beginPath();
-    c.moveTo(r + size * 0.64, 0);
-    c.lineTo(aligned ? projection : d * 1.14, 0);
     c.setLineDash([2, Math.max(6, d * 0.029)]);
-    stroke(c, aligned ? accent : "#faf6ffae", aligned ? 3 : 2);
+    stroke(
+      c,
+      aligned ? accent : l.gravity ? "#f6caff" : "#faf6ffae",
+      aligned ? 3 : 2,
+    );
     c.setLineDash([]);
     if (aligned) {
-      ring(c, projection, 0, d * 0.022, accent, 2);
+      ring(c, end.x * d, end.y * d, d * 0.022, accent, 2);
       ring(c, r, 0, size * 0.68, accent, 1.8);
     }
   } else {
-    const trail = c.createLinearGradient(r, 0, Math.max(pos, r + 1), 0);
+    const trail = c.createLinearGradient(r, 0, end.x * d, end.y * d);
     trail.addColorStop(0, "#ff654000");
-    trail.addColorStop(1, "#fff688");
-    c.beginPath();
-    c.moveTo(r, 0);
-    c.lineTo(pos, 0);
+    trail.addColorStop(1, l.gravity ? "#f9bfff" : "#fff688");
     stroke(c, trail, size * 0.11);
   }
-  ship(c, pos, 0, size, 0, t);
+  const rocket = pathPoint(l, pos);
+  ship(c, d * rocket.x, d * rocket.y, size, rocket.heading, t);
 }
 
 export function draw(c, w, h, t, reduce, g) {
