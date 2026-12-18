@@ -8,9 +8,15 @@ Une fusée, deux tours, une pression. Quittez la planète orange quand votre tra
 
 <img src="docs/play390.jpg" width="21%" alt="Visée sur mobile"> <img src="docs/double.jpg" width="77%" alt="Saut double en paysage">
 
+## Gravité variable
+
+À partir du quatrième saut, les anneaux fléchés indiquent une déviation horaire ou antihoraire. Visez avec les pointillés courbes. Au départ, le nez peut pointer à côté de la planète même quand le tir est parfait. Les cibles doubles conservent le vol rectiligne.
+
+![Visée courbe](docs/gravity.jpg)
+
 ## Pilotage
 
-- Touchez le décor, cliquez ou pressez Espace pour partir dans la direction du nez de la fusée. P ou Échap suspend et reprend le vol.
+- Touchez le décor, cliquez ou pressez Espace pour partir en suivant les pointillés. P ou Échap suspend et reprend le vol.
 - Suivez la ligne pointillée. Le cercle intérieur indique le cœur. Le sens peut s’inverser dès la quatrième cible.
 - Au premier tour, lancez tôt si la ligne traverse déjà le disque. Si elle vient de dépasser le cœur, vous pouvez sacrifier le bonus de vitesse et attendre le deuxième passage.
 - Dans les réglages, ajustez les trois volumes, réduisez les animations ou passez en plein écran sur navigateur compatible. Le bouton FR ou EN change la langue.

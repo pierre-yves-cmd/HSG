@@ -1,5 +1,10 @@
 # Historique
 
+## 1.1.0
+
+- Gravité variable dès le quatrième saut, courbe de visée et anneaux directionnels.
+- Conservation du temps minimal de lecture, du barème et des sauvegardes.
+
 ## 1.0.0
 
 - Vol orbital à une touche, séries de précision, cibles doubles et défi UTC.

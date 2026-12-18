@@ -32,10 +32,15 @@ with sync_playwright() as pw:
   tick(12000);click('home');tick(0)
  click('day')
  for n in range(18):
-  ms=p.evaluate('''async n=>{let {level}=await import('./js/core.js');let l=level(+new Date().toISOString().slice(0,10).replaceAll('-',''),n);return 1000*l.offset/l.speed}''',n)
+  ms=p.evaluate('''async n=>{let {level,aimTime}=await import('./js/core.js');let l=level(+new Date().toISOString().slice(0,10).replaceAll('-',''),n);return 1000*aimTime(l)}''',n)
   tick(ms-(50 if n else 0))
+  if n==3:
+   assert 'Gravité' in p.inner_text('.hint')
+   snap('gravity')
+   p.set_viewport_size(dict(width=390,height=844));p.evaluate('window.onresize()');snap('gravity-mobile')
+   p.set_viewport_size(dict(width=1280,height=720));p.evaluate('window.onresize()')
   if n==15:snap('double')
-  p.keyboard.press('Space');tick(370)
+  p.keyboard.press('Space');tick(150);tick(220)
   if n==4:snap('combo')
   if n==17:snap('advanced')
  p.dispatch_event('canvas','pointerdown',dict(isPrimary=True,button=0));tick(100);tick(300);snap('record')

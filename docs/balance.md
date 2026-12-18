@@ -13,7 +13,7 @@ Pour un rayon relatif r et une vitesse angulaire ω, le disque est atteignable p
 | 13 | 182 | 81 |
 | 25 et suivants, hors bonus | 104 | 46 |
 
-Les deux tours offrent chacun une fenêtre complète. L'angle central reste compris entre 1,8 et 4,8 radians. La demi-ouverture maximale vaut asin(0,29), soit moins de 0,295 radian. Les deux limites du tour sont donc toujours hors de la fenêtre. La vitesse plafonne à 3,1 rad/s. Sur 100 graines et 256 tirs par graine, le plus court délai observé avant l'ouverture était de 529 ms. Les assertions vérifient les deux bords, les deux tours, le déterminisme, le plafond de chaque tir, la rupture de série et le refus du dépassement de délai.
+Les deux tours offrent chacun une fenêtre complète. L'angle central reste compris entre 1,8 et 5,34 radians. La demi-ouverture maximale vaut asin(0,29), soit moins de 0,295 radian. Les deux limites du tour sont donc toujours hors de la fenêtre. La vitesse plafonne à 3,1 rad/s. Sur 100 graines et 256 tirs par graine, le plus court délai observé avant l'ouverture était de 529 ms. Les assertions vérifient les deux bords, les deux tours, le déterminisme, le plafond de chaque tir, la rupture de série et le refus du dépassement de délai.
 
 ## 35 000 parties simulées
 
@@ -25,11 +25,11 @@ La durée de jeu modélisée additionne les temps de visée et 320 ms de vol par
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Passif | 0 | 0 | 0 | 0 | 0 | 0 | 8,1 / 8,1 |
 | Hasard | 25 | 0 | 0 | 0 | 1 888 | 0 | 4,6 / 8,0 |
-| Débutant, 105 ms | 2 048 | 0 | 1 389 | 4 793 | 14 016 | 4 | 10,6 / 22,7 |
-| Régulier, 65 ms | 6 949 | 2 037 | 6 694 | 11 844 | 21 672 | 11 | 25,3 / 38,1 |
-| Expert, 35 ms | 21 387 | 14 012 | 20 655 | 29 613 | 59 700 | 25 | 47,1 / 65,1 |
-| Expert, second tour | 16 716 | 10 926 | 16 152 | 23 135 | 46 350 | 25 | 122,1 / 165,3 |
-| Expert, graine fixe 42 | 21 387 | 14 012 | 20 655 | 29 613 | 59 700 | 25 | 46,2 / 61,7 |
+| Débutant, 105 ms | 2 048 | 0 | 1 389 | 4 793 | 14 016 | 4 | 10,6 / 22,8 |
+| Régulier, 65 ms | 6 949 | 2 037 | 6 694 | 11 844 | 21 672 | 11 | 25,4 / 38,2 |
+| Expert, 35 ms | 21 387 | 14 012 | 20 655 | 29 613 | 59 700 | 25 | 47,2 / 65,3 |
+| Expert, second tour | 16 716 | 10 926 | 16 152 | 23 135 | 46 350 | 25 | 122,3 / 166,0 |
+| Expert, graine fixe 42 | 21 387 | 14 012 | 20 655 | 29 613 | 59 700 | 25 | 46,4 / 62,8 |
 
 ## Lecture et limites
 
