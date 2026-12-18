@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import os,json,statistics
 url=os.getenv('URL','http://localhost:8111/')
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/chromium') or None,args=['--no-sandbox'])
  p=b.new_page(locale='fr-FR',has_touch=True)
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
   p.keyboard.press('Space');tick(370)
   if n==4:snap('combo')
   if n==17:snap('advanced')
- p.dispatch_event('canvas','pointerdown',dict(isPrimary=True,button=0));tick(400);snap('record')
+ p.dispatch_event('canvas','pointerdown',dict(isPrimary=True,button=0));tick(100);tick(300);snap('record')
  assert '18' in p.inner_text('section')
  click('again');p.keyboard.press('Space');tick(400);snap('loss')
  click('home');click('settings');click('reduce');click('back');click('language');p.reload()
