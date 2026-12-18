@@ -1,0 +1,270 @@
+@font-face {
+  font-family: Nova;
+  src: url(title.ttf);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: white;
+  background: #100e30;
+  font: bold 16px system-ui;
+  text-align: center;
+  user-select: none;
+}
+canvas,
+main {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  touch-action: none;
+}
+main {
+  pointer-events: none;
+  text-shadow: 0 2px 6px #10092c;
+  display: grid;
+  place-items: center;
+}
+button,
+section {
+  pointer-events: auto;
+}
+button {
+  color: white;
+  cursor: pointer;
+  font:
+    16px Nova,
+    system-ui;
+  background: linear-gradient(#352d67, #201944);
+  border: 1px solid #9891d97a;
+  border-radius: 16px;
+  box-shadow: 0 4px #0e0a2d;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  touch-action: manipulation;
+}
+button:hover {
+  filter: brightness(1.25);
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+button:focus-visible {
+  outline: 3px solid cyan;
+}
+nav,
+footer {
+  position: absolute;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+nav {
+  top: max(env(safe-area-inset-top), 3%);
+  right: max(env(safe-area-inset-right), 3%);
+}
+.left {
+  left: max(3%, env(safe-area-inset-left));
+  right: auto;
+}
+footer {
+  bottom: max(4%, env(safe-area-inset-bottom));
+}
+nav button {
+  padding: 7px;
+  border-radius: 50%;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1 {
+  position: absolute;
+  top: 37%;
+  margin: 0;
+  transform: translateY(-50%) rotate(-6deg);
+  font:
+    min(17vw, 19vh)/0.95 Nova,
+    system-ui;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  text-shadow:
+    0 0.04em #abc7ff,
+    0 0.08em #6760c7,
+    0 0.12em #352276,
+    0 0.16em 0.1em #140d39;
+  -webkit-text-stroke: 0.025em #21164a;
+  paint-order: stroke;
+}
+i {
+  font-style: normal;
+  color: #ffdf61;
+  text-shadow:
+    0 0.04em #ff9934,
+    0 0.08em #ed5440,
+    0 0.12em #9c3151,
+    0 0.16em 0.1em #140d39;
+}
+.menu {
+  position: absolute;
+  top: 54%;
+  width: min(78vw, 310px);
+  display: grid;
+  gap: clamp(12px, 2.4vh, 24px);
+}
+.primary {
+  color: #2e1744;
+  background: linear-gradient(#ffeb82, #ffb435);
+  font-size: clamp(23px, 3.8vh, 34px);
+  border: 2px solid #fff4ad;
+  box-shadow:
+    0 5px #ed6d35,
+    0 8px #762951,
+    0 10px 24px #10062888;
+  letter-spacing: 1px;
+}
+.menu button + button {
+  font-size: 18px;
+  padding: 12px;
+}
+b,
+strong,
+h2,
+.toast {
+  color: #ffdc63;
+  font:
+    22px Nova,
+    system-ui;
+}
+h2 {
+  font-size: 30px;
+  margin: 0;
+}
+section {
+  width: min(92%, 410px);
+  max-height: 92dvh;
+  overflow: auto;
+  background: #181339f5;
+  border: 1px solid #9a84e69c;
+  border-radius: 28px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 16px 70px #08041d99;
+}
+p {
+  margin: 0;
+  line-height: 1.55;
+}
+label,
+article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+article button {
+  flex: 1;
+}
+input {
+  accent-color: #ffcc55;
+  max-width: 45%;
+  height: 28px;
+}
+strong {
+  font-size: 46px;
+  color: white;
+}
+small {
+  color: #aef7ff;
+  font-size: 14px;
+}
+.hud {
+  position: absolute;
+  top: max(2%, env(safe-area-inset-top));
+  font:
+    clamp(27px, 5vh, 48px) Nova,
+    system-ui;
+}
+.toast {
+  position: absolute;
+  top: 12%;
+  font-size: clamp(16px, 3vh, 28px);
+}
+.hint {
+  position: absolute;
+  bottom: max(4%, env(safe-area-inset-bottom));
+  line-height: 1.6;
+  width: 95%;
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: 25vw;
+    white-space: normal;
+    line-height: 0.81;
+    top: 36%;
+  }
+  i {
+    display: block;
+  }
+  .menu {
+    top: 55%;
+  }
+  footer button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .left b {
+    font-size: 16px;
+  }
+}
+@media (max-height: 540px) {
+  .menu {
+    top: 51%;
+    gap: 11px;
+  }
+  .menu button {
+    padding: 4px;
+  }
+  footer {
+    bottom: 3%;
+  }
+  footer button {
+    min-height: 36px;
+    font-size: 14px;
+  }
+  section {
+    gap: 9px;
+    padding: 12px;
+  }
+  strong {
+    font-size: 27px;
+  }
+  .hint {
+    font-size: 13px;
+    bottom: 1%;
+  }
+  .toast {
+    top: 11%;
+  }
+  h1 {
+    font-size: 16vh;
+    white-space: nowrap;
+  }
+  i {
+    display: inline;
+  }
+}
